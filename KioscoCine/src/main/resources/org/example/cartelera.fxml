@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.ToggleButton?>
+<?import javafx.scene.control.ToggleGroup?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.TilePane?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="org.example.CarteleraController"
+            style="-fx-background-color: -fx-bg-color;">
+
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="20" style="-fx-background-color: #1f1f1f; -fx-padding: 15 30 15 30; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.5), 10, 0, 0, 2);">
+
+            <Label text="CINERAMA" style="-fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 20px;"/>
+
+            <Region HBox.hgrow="ALWAYS"/>
+
+            <HBox alignment="CENTER_RIGHT" spacing="15">
+                <VBox alignment="CENTER_RIGHT">
+                    <Label fx:id="lblBienvenida" text="Hola, Usuario" style="-fx-font-weight: bold; -fx-text-fill: white;"/>
+                    <Label text="Cliente Frecuente" style="-fx-font-size: 11px; -fx-text-fill: -fx-text-muted;"/>
+                </VBox>
+
+                <Button text="Mi Perfil" onAction="#handleMiPerfilAction" styleClass="button-secondary"/>
+                <Button text="Cerrar Sesión" onAction="#handleCerrarSesionAction"
+                        style="-fx-background-color: #c0392b; -fx-text-fill: white; -fx-cursor: hand;"/>
+            </HBox>
+        </HBox>
+    </top>
+
+    <center>
+        <VBox spacing="20" alignment="TOP_CENTER">
+            <padding><Insets top="30" bottom="30"/></padding>
+
+            <Label text="PELÍCULAS" styleClass="label-titulo" style="-fx-font-size: 36px;"/>
+
+            <HBox alignment="CENTER" spacing="0">
+                <fx:define>
+                    <ToggleGroup fx:id="grupoNavegacion"/>
+                </fx:define>
+
+                <ToggleButton fx:id="btnVerCartelera" text="EN CARTELERA" toggleGroup="$grupoNavegacion"
+                              selected="true" styleClass="nav-button" onAction="#mostrarCartelera"/>
+
+                <ToggleButton fx:id="btnVerEstrenos" text="PRÓXIMOS ESTRENOS" toggleGroup="$grupoNavegacion"
+                              styleClass="nav-button" onAction="#mostrarEstrenos"/>
+            </HBox>
+
+            <ScrollPane fitToWidth="true" style="-fx-background-color: transparent; -fx-padding: 0 50 0 50;" VBox.vgrow="ALWAYS">
+                <content>
+                    <VBox alignment="TOP_CENTER" style="-fx-background-color: transparent;">
+
+                        <TilePane fx:id="gridPeliculas" hgap="30" vgap="30" prefColumns="5" alignment="TOP_CENTER"
+                                  style="-fx-background-color: transparent;">
+
+                            <padding>
+                                <Insets top="30" right="20" bottom="30" left="20"/>
+                            </padding>
+
+                        </TilePane>
+                    </VBox>
+                </content>
+            </ScrollPane>
+        </VBox>
+    </center>
+
+</BorderPane>

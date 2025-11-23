@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.chart.PieChart?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.VBox?>
+
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.layout.HBox?>
+<VBox alignment="TOP_CENTER" spacing="20" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.tucine.admin.VistaReportesController">
+
+    <padding><Insets top="30" right="30" bottom="30" left="30"/></padding>
+
+    <Label text="Ingresos por Película" style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+
+    <HBox alignment="CENTER" spacing="10">
+        <Label text="Filtrar por:" style="-fx-font-size: 14px;"/>
+        <ComboBox fx:id="cmbFiltroTiempo" prefWidth="150"/>
+    </HBox>
+
+    <PieChart fx:id="pieChartVentas" title="Distribución de Ventas (S/)" legendSide="RIGHT" VBox.vgrow="ALWAYS"/>
+
+</VBox>

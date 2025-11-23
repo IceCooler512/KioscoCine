@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.TilePane?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="org.example.GolosinasController"
+            style="-fx-background-color: -fx-bg-color;">
+
+    <top>
+        <HBox alignment="CENTER_LEFT" style="-fx-padding: 20 40;">
+            <Button fx:id="btnVolver" text="← Volver a Asientos" onAction="#handleVolverAction" styleClass="button-secondary"/>
+        </HBox>
+    </top>
+
+    <center>
+        <VBox alignment="TOP_CENTER" spacing="20">
+            <padding><Insets top="10" bottom="30"/></padding>
+
+            <Label text="AGREGA SNACKS A TU ORDEN" styleClass="label-titulo" style="-fx-font-size: 28px;"/>
+
+            <ScrollPane fitToWidth="true" style="-fx-background-color: transparent; -fx-background: transparent; -fx-padding: 0 30;" VBox.vgrow="ALWAYS">
+                <content>
+                    <VBox alignment="TOP_CENTER">
+                        <TilePane fx:id="tilePaneGolosinas" hgap="20" vgap="20" prefColumns="4" alignment="TOP_CENTER"/>
+                    </VBox>
+                </content>
+            </ScrollPane>
+        </VBox>
+    </center>
+
+    <right>
+        <VBox prefWidth="350" spacing="20" styleClass="panel-resumen">
+            <Label text="Tu Carrito" styleClass="label-titulo" style="-fx-font-size: 24px;"/>
+
+            <VBox spacing="10">
+                <HBox>
+                    <Label text="BOLETOS" style="-fx-font-weight: bold;"/>
+                    <HBox HBox.hgrow="ALWAYS"/>
+                    <Label fx:id="lblResumenBoletos" text="0 Boleto(s)" style="-fx-text-fill: white;"/>
+                </HBox>
+                <HBox>
+                    <Label text="SUBTOTAL" style="-fx-font-size: 12px; -fx-text-fill: -fx-text-muted;"/>
+                    <HBox HBox.hgrow="ALWAYS"/>
+                    <Label fx:id="lblTotalBoletos" text="S/ 0.00" style="-fx-text-fill: -fx-text-muted;"/>
+                </HBox>
+            </VBox>
+
+            <Separator/>
+
+            <VBox spacing="10" VBox.vgrow="ALWAYS">
+                <Label text="GOLOSINAS SELECCIONADAS" style="-fx-font-size: 11px; -fx-font-weight: bold; -fx-text-fill: -fx-text-muted;"/>
+                <VBox fx:id="vboxResumenGolosinas" spacing="5"/>
+            </VBox>
+
+            <Separator/>
+
+            <HBox alignment="CENTER_LEFT">
+                <Label text="TOTAL" style="-fx-font-size: 14px; -fx-font-weight: bold;"/>
+                <HBox HBox.hgrow="ALWAYS"/>
+                <Label fx:id="lblTotalGeneral" text="S/ 0.00" style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: -fx-primary-color;"/>
+            </HBox>
+
+            <Button fx:id="btnContinuarPago" text="CONTINUAR AL PAGO" onAction="#handleContinuarPagoAction"
+                    maxWidth="Infinity" styleClass="button"/>
+        </VBox>
+    </right>
+
+</BorderPane>

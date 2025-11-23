@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="15" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.tucine.admin.VistaPeliculasController">
+
+    <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
+
+    <HBox alignment="CENTER_LEFT" spacing="10">
+        <Label text="Gestión de Películas" style="-fx-font-size: 20px;"/>
+        <HBox HBox.hgrow="ALWAYS"/>
+        <Button text="+ Nueva Película" onAction="#handleNuevaPelicula" style="-fx-background-color: #27ae60; -fx-text-fill: white;"/>
+        <Button text="Programar Función" onAction="#handleProgramarFuncion" style="-fx-background-color: #2980b9; -fx-text-fill: white;"/>
+        <Button text="Refrescar" onAction="#handleRefrescar"/>
+    </HBox>
+
+    <TableView fx:id="tblPeliculas" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colId" text="ID" prefWidth="50"/>
+            <TableColumn fx:id="colTitulo" text="Título" prefWidth="200"/>
+            <TableColumn fx:id="colClasif" text="Clasificación" prefWidth="100"/>
+            <TableColumn fx:id="colDuracion" text="Duración" prefWidth="100"/>
+            <TableColumn fx:id="colEstado" text="Estado" prefWidth="100"/>
+            <TableColumn fx:id="colAcciones" text="Acciones" prefWidth="150"/>
+        </columns>
+    </TableView>
+</VBox>

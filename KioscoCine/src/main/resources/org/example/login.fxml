@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.Rectangle?>
+
+<HBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="org.example.LoginController"
+      style="-fx-background-color: -fx-bg-color;">
+
+    <StackPane fx:id="stackFondo" HBox.hgrow="ALWAYS">
+
+        <ImageView fx:id="imgFondo" preserveRatio="false">
+            <image>
+                <Image url="@img/login_bg.jpg"/>
+            </image>
+        </ImageView>
+
+        <Rectangle fx:id="rectOverlay" fill="#000000" opacity="0.4"/>
+
+        <VBox alignment="BOTTOM_LEFT" spacing="10">
+            <padding><Insets bottom="50" left="50"/></padding>
+            <Label text="Bienvenido a la experiencia" style="-fx-text-fill: white; -fx-font-size: 24px;"/>
+            <Label text="CINERAMA" style="-fx-text-fill: white; -fx-font-size: 60px; -fx-font-weight: bold;"/>
+        </VBox>
+    </StackPane>
+
+    <VBox alignment="CENTER" spacing="25" prefWidth="500" style="-fx-background-color: -fx-panel-color;">
+        <padding><Insets top="50" right="50" bottom="50" left="50"/></padding>
+
+        <VBox alignment="CENTER" spacing="5">
+            <Label text="Iniciar Sesión" styleClass="label-titulo"/>
+            <Label text="Accede a tu cuenta para reservar" styleClass="label-subtitulo"/>
+        </VBox>
+
+        <VBox spacing="15" maxWidth="350">
+            <VBox spacing="5">
+                <Label text="CORREO ELECTRÓNICO" style="-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: -fx-text-muted;"/>
+                <TextField fx:id="txtEmail" promptText="ejemplo@correo.com" styleClass="text-field"/>
+            </VBox>
+
+            <VBox spacing="5">
+                <Label text="CONTRASEÑA" style="-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: -fx-text-muted;"/>
+                <PasswordField fx:id="txtPassword" promptText="••••••••" styleClass="password-field"/>
+            </VBox>
+        </VBox>
+
+        <VBox spacing="15" maxWidth="350" alignment="CENTER">
+            <Label fx:id="lblError" visible="false" wrapText="true" style="-fx-text-fill: #e74c3c;"/>
+
+            <Button fx:id="btnLogin" text="INGRESAR" onAction="#handleLoginButtonAction"
+                    maxWidth="Infinity" styleClass="button"/>
+
+            <HBox alignment="CENTER" spacing="5">
+                <Label text="¿No tienes cuenta?" style="-fx-text-fill: -fx-text-muted;"/>
+                <Button text="Regístrate aquí" onAction="#handleCrearCuentaButtonAction"
+                        style="-fx-background-color: transparent; -fx-text-fill: -fx-primary-color; -fx-cursor: hand; -fx-padding: 0; -fx-border-width: 0;"/>
+            </HBox>
+        </VBox>
+
+        <VBox VBox.vgrow="ALWAYS" alignment="BOTTOM_CENTER">
+            <Button text="Salir del Sistema" onAction="#handleSalir" styleClass="button-secondary"/>
+        </VBox>
+
+    </VBox>
+</HBox>

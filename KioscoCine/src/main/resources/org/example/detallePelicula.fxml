@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.FlowPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Text?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="org.example.DetallePeliculaController"
+            style="-fx-background-color: -fx-bg-color;">
+
+    <top>
+        <HBox alignment="CENTER_LEFT" style="-fx-padding: 20 40;">
+            <Button fx:id="btnVolver" text="← Volver a la Cartelera" onAction="#handleVolverAction" styleClass="button-secondary"/>
+        </HBox>
+    </top>
+
+    <center>
+        <HBox alignment="CENTER" spacing="50">
+            <padding><Insets top="20" right="50" bottom="50" left="50"/></padding>
+
+            <VBox alignment="TOP_CENTER">
+                <ImageView fx:id="imgPoster" fitHeight="450" fitWidth="300" preserveRatio="true"
+                           style="-fx-effect: dropshadow(three-pass-box, black, 20, 0.5, 0, 0);"/>
+            </VBox>
+
+            <VBox spacing="20" HBox.hgrow="ALWAYS" maxWidth="600">
+
+                <VBox spacing="5">
+                    <Label fx:id="lblTitulo" text="TÍTULO DE PELÍCULA" styleClass="label-titulo" style="-fx-font-size: 42px;"/>
+                    <HBox spacing="15">
+                        <Label fx:id="lblClasificacion" text="14+" style="-fx-border-color: #f39c12; -fx-border-radius: 3; -fx-padding: 2 8; -fx-text-fill: #f39c12;"/>
+                        <Label fx:id="lblDuracion" text="120 min" style="-fx-text-fill: -fx-text-muted;"/>
+                    </HBox>
+                </VBox>
+
+                <VBox spacing="10">
+                    <Label text="SINOPSIS" style="-fx-font-weight: bold; -fx-font-size: 14px; -fx-text-fill: -fx-text-muted;"/>
+                    <Label fx:id="lblSinopsis" text="Descripción de la película..." wrapText="true" style="-fx-font-size: 16px; -fx-line-spacing: 5;"/>
+                </VBox>
+
+                <VBox spacing="15">
+                    <padding><Insets top="20"/></padding>
+                    <Label text="HORARIOS DISPONIBLES" style="-fx-font-weight: bold; -fx-font-size: 18px; -fx-text-fill: white;"/>
+
+                    <FlowPane fx:id="flowHorarios" hgap="15" vgap="15"/>
+                </VBox>
+
+            </VBox>
+        </HBox>
+    </center>
+
+</BorderPane>

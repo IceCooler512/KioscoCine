@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="15" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.tucine.admin.ListaGolosinasController">
+
+    <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
+
+    <HBox alignment="CENTER_LEFT" spacing="10">
+        <Label text="Gestión de Golosinas" style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
+        <HBox HBox.hgrow="ALWAYS"/> <Button text="+ Nuevo Producto" onAction="#handleNuevo" style="-fx-background-color: #27ae60; -fx-text-fill: white;"/>
+        <Button text="Refrescar Tabla" onAction="#handleRefrescar"/>
+    </HBox>
+
+    <TableView fx:id="tblGolosinas" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colId" text="ID" prefWidth="50"/>
+            <TableColumn fx:id="colNombre" text="Nombre" prefWidth="200"/>
+            <TableColumn fx:id="colPrecio" text="Precio" prefWidth="100"/>
+            <TableColumn fx:id="colTipo" text="Tipo" prefWidth="100"/>
+
+            <TableColumn fx:id="colStock" text="Stock Actual" prefWidth="100"/>
+            <TableColumn fx:id="colAccion" text="Reabastecer" prefWidth="120"/>
+        </columns>
+    </TableView>
+
+
+</VBox>

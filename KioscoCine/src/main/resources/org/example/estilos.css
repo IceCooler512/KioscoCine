@@ -1,0 +1,426 @@
+/* --- PALETA DE COLORES MAESTRA --- */
+* {
+    -fx-primary-color: #3498db;       /* Azul Principal */
+    -fx-secondary-color: #2980b9;     /* Azul Oscuro (Hover) */
+    -fx-bg-color: #141414;            /* Fondo Principal (Casi negro) */
+    -fx-panel-color: #1f1f1f;         /* Fondo de Paneles/Tarjetas */
+    -fx-text-color: #ffffff;          /* Texto Principal */
+    -fx-text-muted: #b3b3b3;          /* Texto Secundario */
+    -fx-input-bg: #333333;            /* Fondo de Inputs */
+}
+
+/* 1. FONDO GLOBAL (Arregla el bug del fondo blanco) */
+.root {
+    -fx-background-color: -fx-bg-color;
+    -fx-font-family: 'Segoe UI', sans-serif;
+}
+
+/* 2. TEXTOS */
+.label {
+    -fx-text-fill: -fx-text-color;
+    -fx-font-size: 14px;
+}
+
+.label-titulo {
+    -fx-font-size: 32px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -fx-primary-color;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.5), 10, 0, 0, 2);
+}
+
+.label-subtitulo {
+    -fx-font-size: 18px;
+    -fx-text-fill: -fx-text-muted;
+}
+
+/* 3. BOTONES MODERNOS (Flat & Big) */
+.button {
+    -fx-background-color: -fx-primary-color;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-font-size: 14px;
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
+    -fx-cursor: hand;
+    -fx-padding: 10 25; /* Más grandes */
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.3), 5, 0, 0, 3);
+    -fx-transition: all 0.3s;
+}
+
+.button:hover {
+    -fx-background-color: -fx-secondary-color;
+    -fx-scale-x: 1.05; /* Efecto de crecimiento */
+    -fx-scale-y: 1.05;
+}
+
+.button:pressed {
+    -fx-background-color: #1abc9c;
+    -fx-scale-x: 0.98;
+    -fx-scale-y: 0.98;
+}
+
+/* Botón Secundario (Para "Volver" o "Cancelar") */
+.button-secondary {
+    -fx-background-color: transparent;
+    -fx-border-color: -fx-text-muted;
+    -fx-border-width: 1;
+    -fx-text-fill: -fx-text-muted;
+}
+.button-secondary:hover {
+    -fx-background-color: rgba(255,255,255,0.1);
+    -fx-text-fill: white;
+    -fx-border-color: white;
+}
+
+/* 4. CAMPOS DE TEXTO (Minimalistas) */
+.text-field, .password-field, .combo-box, .date-picker {
+    -fx-background-color: -fx-input-bg;
+    -fx-text-fill: white;
+    -fx-prompt-text-fill: -fx-text-muted;
+    -fx-background-radius: 5;
+    -fx-border-color: transparent;
+    -fx-padding: 10;
+    -fx-font-size: 14px;
+}
+
+.text-field:focused, .password-field:focused {
+    -fx-background-color: #404040;
+    -fx-border-color: -fx-primary-color;
+    -fx-border-width: 0 0 2 0; /* Solo borde inferior al enfocar */
+    -fx-border-radius: 0;
+}
+
+/* 5. CONTENEDORES Y TARJETAS */
+.panel-tarjeta {
+    -fx-background-color: -fx-panel-color;
+    -fx-background-radius: 15;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.5), 10, 0, 0, 5);
+    -fx-padding: 20;
+}
+
+/* 6. SCROLL PANE (Ocultar el fondo gris feo) */
+.scroll-pane, .scroll-pane > .viewport {
+    -fx-background-color: transparent;
+}
+
+/* Barras de scroll personalizadas (opcional, para que no se vean las de Windows) */
+.scroll-bar:vertical, .scroll-bar:horizontal {
+    -fx-background-color: transparent;
+}
+.scroll-bar:vertical .thumb, .scroll-bar:horizontal .thumb {
+    -fx-background-color: #555;
+    -fx-background-radius: 5;
+}
+
+/* =================================================================
+   CORRECCIONES VISUALES (Combo y DatePicker)
+   ================================================================= */
+
+/* --- 1. COMBO BOX (El botón cerrado) --- */
+.combo-box {
+    -fx-background-color: #2c3e50;
+    -fx-border-color: #34495e;
+    -fx-background-radius: 4;
+}
+
+/* El texto del ítem seleccionado DENTRO del combo */
+.combo-box .list-cell {
+    -fx-text-fill: white !important; /* Forzar blanco */
+    -fx-background-color: transparent;
+}
+
+/* La flecha */
+.combo-box .arrow, .combo-box .arrow-button {
+    -fx-background-color: #34495e;
+}
+.combo-box .arrow {
+    -fx-background-color: white;
+}
+
+/* --- La Lista Desplegable (Popup) --- */
+.combo-box-popup .list-view {
+    -fx-background-color: #1e272e;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.5), 10, 0, 0, 2);
+}
+
+.combo-box-popup .list-cell {
+    -fx-text-fill: #bdc3c7;
+    -fx-padding: 5 10 5 10;
+}
+
+.combo-box-popup .list-cell:hover {
+    -fx-background-color: #34495e;
+    -fx-text-fill: white;
+}
+
+.combo-box-popup .list-cell:filled:selected {
+    -fx-background-color: #2980b9; /* Azul al seleccionar */
+    -fx-text-fill: white;
+}
+
+/* --- 2. DATE PICKER (El Calendario) --- */
+/* El campo de texto del datepicker */
+.date-picker .text-field {
+    -fx-background-color: transparent;
+    -fx-text-fill: white !important;
+}
+
+/* El POPUP del calendario */
+.date-picker-popup {
+    -fx-background-color: #2c3e50;
+}
+
+/* La cabecera (Mes/Año) */
+.date-picker-popup .month-year-pane {
+    -fx-background-color: #1e272e; /* Fondo oscuro para la cabecera */
+}
+
+.date-picker-popup .month-year-pane .label {
+    -fx-text-fill: white !important; /* Texto blanco forzado */
+}
+
+/* Las flechas de navegación de meses */
+.date-picker-popup .spinner .button .left-arrow,
+.date-picker-popup .spinner .button .right-arrow {
+    -fx-background-color: white;
+}
+
+/* Los nombres de los días (Lun, Mar...) */
+.date-picker-popup .day-name-cell {
+    -fx-text-fill: #f39c12; /* Dorado para resaltar */
+    -fx-font-weight: bold;
+}
+
+/* Los números de los días */
+.date-picker-popup .day-cell {
+    -fx-background-color: #2c3e50;
+    -fx-text-fill: white;
+    -fx-border-color: transparent;
+}
+
+.date-picker-popup .day-cell:hover {
+    -fx-background-color: #3498db;
+}
+
+.date-picker-popup .day-cell:selected {
+    -fx-background-color: #e74c3c; /* Rojo/Naranja para el día elegido */
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+/* Días de otro mes */
+.date-picker-popup .day-cell:other-month {
+    -fx-text-fill: #555;
+}
+
+/* =================================================================
+   ESTILOS DE CARTELERA
+   ================================================================= */
+
+/* Botones de Navegación (Cartelera vs Estrenos) */
+.nav-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: -fx-text-muted;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-border-color: transparent;
+    -fx-border-width: 0 0 2 0; /* Línea abajo invisible por defecto */
+    -fx-cursor: hand;
+    -fx-padding: 10 20;
+}
+
+.nav-button:hover {
+    -fx-text-fill: white;
+    -fx-background-color: rgba(255,255,255,0.05);
+}
+
+.nav-button:selected {
+    -fx-text-fill: -fx-primary-color; /* Azul/Dorado al seleccionar */
+    -fx-border-color: -fx-primary-color; /* Línea abajo visible */
+}
+
+/* Tarjeta de Película (El contenedor del póster) */
+.movie-card {
+    -fx-background-color: #2c3e50;
+    -fx-background-radius: 8;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.4), 10, 0, 0, 5);
+    -fx-cursor: hand;
+    -fx-padding: 0; /* Sin padding interno para que la imagen toque los bordes */
+    -fx-border-color: transparent;
+    -fx-border-width: 2;
+    -fx-border-radius: 8;
+}
+
+.movie-card:hover {
+    -fx-scale-x: 1.03;
+    -fx-scale-y: 1.03;
+    -fx-border-color: -fx-primary-color; /* Borde brillante al pasar mouse */
+    -fx-effect: dropshadow(three-pass-box, -fx-primary-color, 15, 0.3, 0, 0); /* Resplandor */
+}
+
+/* =================================================================
+   ESTILOS NUEVOS (Detalles y Asientos)
+   ================================================================= */
+
+/* Botones de Horario (Estilo Outline/Borde) */
+.button-outline {
+    -fx-background-color: transparent;
+    -fx-border-color: -fx-primary-color;
+    -fx-border-width: 2;
+    -fx-border-radius: 8; /* Bordes un poco más redondeados */
+    -fx-background-radius: 8;
+
+    /* Tipografía mejorada */
+    -fx-text-fill: -fx-primary-color; /* Azul brillante */
+    -fx-font-weight: bold;
+    -fx-font-size: 14px; /* Letra más grande */
+    -fx-text-alignment: CENTER; /* Asegurar centrado */
+
+    -fx-cursor: hand;
+    -fx-padding: 10 15; /* Más espacio interno */
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.3), 5, 0, 0, 2); /* Sombra sutil para legibilidad */
+}
+
+.button-outline:hover {
+    -fx-background-color: -fx-primary-color;
+    -fx-text-fill: white; /* Blanco al pasar el mouse para máximo contraste */
+    -fx-effect: dropshadow(three-pass-box, -fx-primary-color, 10, 0.4, 0, 0); /* Resplandor */
+}
+
+/* Panel Lateral de Resumen (Ticket Virtual) */
+.panel-resumen {
+    -fx-background-color: #1a1a1a; /* Un poco más claro que el fondo */
+    -fx-border-color: #333;
+    -fx-border-width: 0 0 0 1; /* Solo línea izquierda */
+    -fx-padding: 30;
+}
+
+/* Pantalla del Cine (Rectángulo visual) */
+.pantalla-cine {
+    -fx-fill: linear-gradient(to bottom, #555, #222);
+    -fx-effect: dropshadow(gaussian, rgba(255, 255, 255, 0.2), 20, 0.5, 0, 0); /* Resplandor */
+}
+
+/* =================================================================
+   ESTILOS DE GOLOSINAS Y PAGO
+   ================================================================= */
+
+/* Tarjeta de Producto (Popcorn/Gaseosa) */
+.product-card {
+    -fx-background-color: #2c3e50;
+    -fx-background-radius: 10;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.3), 8, 0, 0, 4);
+    -fx-padding: 15;
+    -fx-alignment: CENTER;
+}
+
+.product-card:hover {
+    -fx-background-color: #34495e;
+    -fx-effect: dropshadow(three-pass-box, -fx-primary-color, 10, 0.2, 0, 0);
+    -fx-scale-x: 1.02;
+    -fx-scale-y: 1.02;
+}
+
+/* Botones de Método de Pago (Toggles) */
+.payment-toggle {
+    -fx-background-color: transparent;
+    -fx-border-color: #555;
+    -fx-border-radius: 5;
+    -fx-text-fill: white;
+    -fx-cursor: hand;
+    -fx-padding: 10;
+}
+
+.payment-toggle:selected {
+    -fx-background-color: -fx-primary-color;
+    -fx-border-color: -fx-primary-color;
+    -fx-font-weight: bold;
+    -fx-effect: dropshadow(gaussian, rgba(52, 152, 219, 0.4), 10, 0, 0, 0);
+}
+
+/* Contenedor de Resumen (Lado Izquierdo del Pago) */
+.summary-panel {
+    -fx-background-color: #1f1f1f;
+    -fx-background-radius: 0 15 15 0; /* Redondeado solo a la derecha */
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.5), 15, 0, 5, 0);
+}
+
+/* =================================================================
+   ESTILOS DE TABLA (DARK MODE - SOLUCIÓN TEXTO CORTADO)
+   ================================================================= */
+
+/* El contenedor principal de la tabla */
+.table-view {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-padding: 0;
+
+    /* --- ¡AQUÍ ESTÁ LA MAGIA! --- */
+    -fx-font-size: 16px;         /* Letra más grande y legible */
+    -fx-fixed-cell-size: 50px;   /* Altura fija por fila (evita que se corte el texto) */
+}
+
+/* --- Cabeceras (Headers) --- */
+.table-view .column-header-background {
+    -fx-background-color: #1f1f1f;
+    -fx-border-color: transparent transparent #333 transparent;
+    -fx-border-width: 2px;
+    /* La cabecera también debe ser un poco más alta */
+    -fx-pref-height: 50px;
+}
+
+.table-view .column-header, .table-view .filler {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent #333 transparent transparent;
+    -fx-size: 50px; /* Asegurar altura */
+}
+
+.table-view .column-header .label {
+    -fx-text-fill: #f39c12; /* Dorado para resaltar los títulos */
+    -fx-font-weight: bold;
+    -fx-font-size: 16px; /* Título más grande */
+    -fx-alignment: CENTER-LEFT;
+}
+
+.table-view .corner {
+    -fx-background-color: #1f1f1f;
+}
+
+/* --- Filas y Celdas --- */
+.table-row-cell {
+    -fx-background-color: #2c3e50;
+    -fx-border-color: transparent transparent #1a1a1a transparent;
+    -fx-background-insets: 0;
+    /* Quitamos padding vertical aquí porque usaremos alineación */
+    -fx-padding: 0;
+}
+
+.table-row-cell:odd {
+    -fx-background-color: #34495e;
+}
+
+/* Celdas individuales */
+.table-cell {
+    -fx-text-fill: white;
+    -fx-font-size: 16px; /* Asegurar tamaño en la celda */
+    -fx-alignment: CENTER-LEFT; /* Centrado vertical automático */
+    -fx-border-color: transparent;
+    -fx-padding: 0 15px; /* Espacio a los lados para que no se pegue al borde */
+}
+
+/* Efectos de interacción */
+.table-row-cell:hover {
+    -fx-background-color: #2980b9;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.3), 5, 0, 0, 1); /* Sutil elevación */
+}
+
+.table-row-cell:selected {
+    -fx-background-color: -fx-primary-color;
+    -fx-text-fill: white;
+}
+
+.table-view .placeholder .label {
+    -fx-text-fill: -fx-text-muted;
+    -fx-font-size: 18px;
+}
